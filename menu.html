@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodHub++ | Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="menu.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span>FOOD HUB<b>++</b></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="menu.html" class="active"><i class="fa-solid fa-bowl-food"></i> Menu</a></li>
+    <li><a href="compare.html"><i class="fa-solid fa-scale-balanced"></i> Compare Food</a></li>
+    <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login / Signup</a></li>
+    <li><a href="profile.html"><i class="fa-solid fa-user"></i> User Profile</a></li>
+    <li><a href="booking.html"><i class="fa-solid fa-calendar-days"></i> Table Booking</a></li>
+    <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart / Orders</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-comment-dots"></i> Feedback / Contact</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <button id="btnDark" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+    <button id="btnLight" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>Our Menu</h1>
+  <p>Fresh ingredients · Bold flavors · Made to order</p>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Search dishes..." oninput="filterCards()"/>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-btn" onclick="setFilter('burger', this)"><i class="fa-solid fa-burger"></i> Burgers</button>
+    <button class="filter-btn" onclick="setFilter('pizza', this)"><i class="fa-solid fa-pizza-slice"></i> Pizza</button>
+    <button class="filter-btn" onclick="setFilter('pasta', this)">🍝 Pasta</button>
+    <button class="filter-btn" onclick="setFilter('salad', this)"><i class="fa-solid fa-leaf"></i> Salads</button>
+    <button class="filter-btn" onclick="setFilter('dessert', this)"><i class="fa-solid fa-cake-candles"></i> Desserts</button>
+    <button class="filter-btn" onclick="setFilter('drinks', this)"><i class="fa-solid fa-mug-saucer"></i> Drinks</button>
+  </div>
+</div>
+
+<main>
+<div class="menu-grid" id="menuGrid">
+
+  <article class="food-card" data-category="burger" data-name="Smash Burger">
+    <div class="card-img">
+      <img src="images-folder\smash-burger.jpg" alt="Smash Burger"/>
+      <span class="card-badge"><i class="fa-solid fa-fire"></i> Hot Pick</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c1" onchange="toggleCompare(this, 'Smash Burger')"/>
+        <label for="c1"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Burger</span>
+        <span class="card-rating">★★★★★ <span>(4.9)</span></span>
+      </div>
+      <h3 class="card-name">Classic Smash Burger</h3>
+      <p class="card-desc">Double smashed beef patty, cheddar melt, pickles & signature sauce on a toasted brioche bun.</p>
+      <div class="card-footer">
+        <div class="card-price">85 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Smash Burger', 85)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="burger" data-name="Crispy Chicken Burger">
+    <div class="card-img">
+      <img src="images-folder\crispy-chicken-burger.jpg" alt="Chicken Burger"/>
+      <span class="card-badge veg">Chicken</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c2" onchange="toggleCompare(this, 'Crispy Chicken Burger')"/>
+        <label for="c2"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Burger</span>
+        <span class="card-rating">★★★★☆ <span>(4.6)</span></span>
+      </div>
+      <h3 class="card-name">Crispy Chicken Burger</h3>
+      <p class="card-desc">Hand-battered crispy chicken fillet with coleslaw, jalapenos and honey-mustard aioli.</p>
+      <div class="card-footer">
+        <div class="card-price">75 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Crispy Chicken Burger', 75)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="pizza" data-name="Pepperoni Inferno">
+    <div class="card-img">
+      <img src="images-folder/pepproni-pizza.jpg" alt="Pepperoni Pizza"/>
+      <span class="card-badge"><i class="fa-solid fa-fire"></i> Spicy</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c3" onchange="toggleCompare(this, 'Pepperoni Inferno')"/>
+        <label for="c3"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Pizza</span>
+        <span class="card-rating">★★★★★ <span>(4.8)</span></span>
+      </div>
+      <h3 class="card-name">Pepperoni Inferno</h3>
+      <p class="card-desc">Hand-tossed dough, crushed tomato base, triple pepperoni, fresh mozzarella & chili oil drizzle.</p>
+      <div class="card-footer">
+        <div class="card-price">120 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Pepperoni Inferno', 120)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="pizza" data-name="Margherita">
+    <div class="card-img">
+      <img src="images-folder/margherita.jpg" alt="Margherita"/>
+      <span class="card-badge veg">Veg</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c4" onchange="toggleCompare(this, 'Margherita')"/>
+        <label for="c4"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Pizza</span>
+        <span class="card-rating">★★★★☆ <span>(4.5)</span></span>
+      </div>
+      <h3 class="card-name">Classic Margherita</h3>
+      <p class="card-desc">San Marzano tomato sauce, buffalo mozzarella, fresh basil & extra-virgin olive oil.</p>
+      <div class="card-footer">
+        <div class="card-price">95 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Margherita', 95)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="pasta" data-name="Carbonara">
+    <div class="card-img">
+      <img src="images-folder/carbonara.jpg" alt="Carbonara"/>
+      <span class="card-badge">Chef's Pick</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c5" onchange="toggleCompare(this, 'Carbonara')"/>
+        <label for="c5"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Pasta</span>
+        <span class="card-rating">★★★★★ <span>(4.9)</span></span>
+      </div>
+      <h3 class="card-name">Spaghetti Carbonara</h3>
+      <p class="card-desc">Al-dente spaghetti, crispy guanciale, egg yolk, Pecorino Romano & cracked black pepper.</p>
+      <div class="card-footer">
+        <div class="card-price">110 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Carbonara', 110)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="pasta" data-name="Arrabbiata">
+    <div class="card-img">
+      <img src="images-folder/arrabbiata.jpg" alt="Arrabbiata"/>
+      <span class="card-badge veg">Veg</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c6" onchange="toggleCompare(this, 'Arrabbiata')"/>
+        <label for="c6"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Pasta</span>
+        <span class="card-rating">★★★★☆ <span>(4.4)</span></span>
+      </div>
+      <h3 class="card-name">Penne Arrabbiata</h3>
+      <p class="card-desc">Penne in fiery tomato-garlic sauce with sun-dried tomatoes, capers & fresh parsley.</p>
+      <div class="card-footer">
+        <div class="card-price">90 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Arrabbiata', 90)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="salad" data-name="Caesar Salad">
+    <div class="card-img">
+      <img src="images-folder/caesar-salad.jpg" alt="Caesar Salad"/>
+      <span class="card-badge veg">Veg</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c7" onchange="toggleCompare(this, 'Caesar Salad')"/>
+        <label for="c7"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Salad</span>
+        <span class="card-rating">★★★★☆ <span>(4.3)</span></span>
+      </div>
+      <h3 class="card-name">Classic Caesar Salad</h3>
+      <p class="card-desc">Crisp romaine, house Caesar dressing, shaved Parmesan, herb croutons & anchovy crumble.</p>
+      <div class="card-footer">
+        <div class="card-price">65 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Caesar Salad', 65)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="dessert" data-name="Lava Cake">
+    <div class="card-img">
+      <img src="images-folder/lava-cake.jpg" alt="Lava Cake"/>
+      <span class="card-badge">Sweet</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c8" onchange="toggleCompare(this, 'Lava Cake')"/>
+        <label for="c8"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Dessert</span>
+        <span class="card-rating">★★★★★ <span>(5.0)</span></span>
+      </div>
+      <h3 class="card-name">Chocolate Lava Cake</h3>
+      <p class="card-desc">Warm molten-center dark chocolate cake with vanilla ice cream & berry coulis.</p>
+      <div class="card-footer">
+        <div class="card-price">55 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Lava Cake', 55)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="food-card" data-category="drinks" data-name="Mango Blast">
+    <div class="card-img">
+      <img src="images-folder/mango-blast.jpg" alt="Mango Drink"/>
+      <span class="card-badge veg">Fresh</span>
+      <div class="card-compare">
+        <input type="checkbox" id="c9" onchange="toggleCompare(this, 'Mango Blast')"/>
+        <label for="c9"><i class="fa-solid fa-right-left"></i> Compare</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">Drinks</span>
+        <span class="card-rating">★★★★☆ <span>(4.7)</span></span>
+      </div>
+      <h3 class="card-name">Mango Blast Smoothie</h3>
+      <p class="card-desc">Blended fresh mango, coconut milk, honey & crushed ice.</p>
+      <div class="card-footer">
+        <div class="card-price">40 <sub>EGP</sub></div>
+        <button class="add-btn" onclick="addToCart('Mango Blast', 40)"><i class="fa-solid fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </article>
+
+  <div class="no-results" id="noResults">
+    <span><i class="fa-solid fa-plate-wheat"></i></span>
+    No dishes found.
+  </div>
+
+</div>
+</main>
+
+<section class="nutrition-section">
+  <h2>Nutrition <span>Info</span></h2>
+  <table class="nutrition-table">
+    <thead>
+      <tr>
+        <th>Dish</th>
+        <th>Calories</th>
+        <th>Protein</th>
+        <th>Carbs</th>
+        <th>Fat</th>
+        <th>Allergens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Smash Burger</td><td>720 kcal</td><td>42g</td><td>55g</td><td>35g</td><td>Gluten, Dairy</td></tr>
+      <tr><td>Chicken Burger</td><td>620 kcal</td><td>38g</td><td>50g</td><td>28g</td><td>Gluten, Eggs</td></tr>
+      <tr><td>Pepperoni Inferno</td><td>850 kcal</td><td>36g</td><td>90g</td><td>38g</td><td>Gluten, Dairy</td></tr>
+      <tr><td>Margherita</td><td>680 kcal</td><td>24g</td><td>85g</td><td>22g</td><td>Gluten, Dairy</td></tr>
+      <tr><td>Carbonara</td><td>760 kcal</td><td>30g</td><td>80g</td><td>32g</td><td>Gluten, Eggs, Dairy</td></tr>
+      <tr><td>Caesar Salad</td><td>320 kcal</td><td>14g</td><td>18g</td><td>22g</td><td>Dairy, Fish</td></tr>
+      <tr><td>Lava Cake</td><td>480 kcal</td><td>8g</td><td>58g</td><td>24g</td><td>Gluten, Dairy, Eggs</td></tr>
+      <tr><td>Mango Blast</td><td>210 kcal</td><td>3g</td><td>48g</td><td>2g</td><td>None</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="audio-section">
+  <i class="fa-solid fa-music"></i>
+  <p><strong>Dining Ambience</strong><br/>Enjoy our background music.</p>
+  <audio controls>
+    <source src="audio.mp3" type="audio/mpeg"/>
+    Your browser does not support audio.
+  </audio>
+</section>
+
+<section class="form-section">
+  <h2>Quick <span>Order</span></h2>
+  <div class="order-form" id="orderForm">
+
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" id="fname" placeholder="e.g. zeyad Mohamed"/>
+      <span class="field-error" id="err-fname"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="text" id="fphone" placeholder="e.g. 01100265084"/>
+      <span class="field-error" id="err-fphone"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address *</label>
+      <input type="text" id="femail" placeholder="e.g. zeyad@email.com"/>
+      <span class="field-error" id="err-femail"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Select Dish *</label>
+      <select id="fdish">
+        <option value="">-- Choose a dish --</option>
+        <option value="Smash Burger">Smash Burger - 85 EGP</option>
+        <option value="Chicken Burger">Chicken Burger - 75 EGP</option>
+        <option value="Pepperoni Inferno">Pepperoni Inferno - 120 EGP</option>
+        <option value="Margherita">Margherita - 95 EGP</option>
+        <option value="Carbonara">Carbonara - 110 EGP</option>
+        <option value="Arrabbiata">Arrabbiata - 90 EGP</option>
+        <option value="Caesar Salad">Caesar Salad - 65 EGP</option>
+        <option value="Lava Cake">Lava Cake - 55 EGP</option>
+        <option value="Mango Blast">Mango Blast - 40 EGP</option>
+      </select>
+      <span class="field-error" id="err-fdish"></span>
+    </div>
+
+    <div class="form-group full">
+      <label>Special Notes</label>
+      <textarea id="fnotes" placeholder="Allergies, extra sauce, no onions..."></textarea>
+    </div>
+
+    <button class="form-submit" onclick="submitOrder()">Place Order</button>
+    <p class="form-success" id="formSuccess">Order placed successfully!</p>
+
+  </div>
+</section>
+
+<footer>
+  <p>2026 <b>Food Hub++</b> - Code. Eat. Repeat.</p>
+</footer>
+
+<script src="menu.js"></script>
+</body>
+</html>

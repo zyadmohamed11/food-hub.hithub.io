@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodHub++ | Edit Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="edit-user-data.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Update <span>Details</span></h2>
+    <div style="text-align: left; width: 100%;">
+      <label style="font-size: 0.8rem; color: var(--muted);">Full Name</label>
+      <input type="text" id="nameInput" placeholder="Enter Full Name">
+      
+      <label style="font-size: 0.8rem; color: var(--muted);">Email Address</label>
+      <input type="email" id="emailInput" placeholder="Enter Email Address">
+    </div>
+    <button onclick="saveChanges()">Save Changes</button>
+    <a href="profile.html" style="margin-top: 15px; display: block; color: var(--muted); text-decoration: none; font-size: 0.9rem;">Cancel</a>
+  </div>
+</div>
+
+<script src="edit-user-data.js"></script>
+</body>
+</html>

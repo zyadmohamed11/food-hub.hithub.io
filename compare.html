@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <title>FoodHub++ | Compare</title>
+  <link rel="stylesheet" href="compare.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span>FOOD HUB<b>++</b></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="menu.html"><i class="fa-solid fa-bowl-food"></i> Menu</a></li>
+    <li><a href="compare.html" class="active"><i class="fa-solid fa-scale-balanced"></i> Compare Food</a></li>
+    <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login / Signup</a></li>
+    <li><a href="profile.html"><i class="fa-solid fa-user"></i> User Profile</a></li>
+    <li><a href="booking.html"><i class="fa-solid fa-calendar-days"></i> Table Booking</a></li>
+    <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart / Orders</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-comment-dots"></i> Feedback / Contact</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <button id="btnDark" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+    <button id="btnLight" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>Compare <span>Dishes</span></h1>
+  <p>Pick two meals and see which one wins 🔥</p>
+</header>
+
+<section class="selector-section">
+  <h2>Select <span>Dishes</span></h2>
+
+  <div class="selector-grid">
+
+    <div class="dish-picker">
+      <label>Dish 1</label>
+      <select id="dish1" onchange="updatePreview(1)">
+        <option value="">-- Select --</option>
+        <option value="smash-burger">Smash Burger</option>
+        <option value="chicken-burger">Chicken Burger</option>
+        <option value="pepperoni">Pepperoni</option>
+        <option value="margherita">Margherita</option>
+        <option value="carbonara">Carbonara</option>
+        <option value="arrabbiata">Arrabbiata</option>
+        <option value="caesar">Caesar Salad</option>
+        <option value="lava-cake">Lava Cake</option>
+        <option value="mango">Mango Blast</option>
+      </select>
+
+      <div class="dish-preview">
+        <img id="img1" src="images-folder/default-food.jpg" />
+        <div class="dish-preview-name" id="name1">Select a dish above</div>
+      </div>
+    </div>
+
+    <div class="vs-divider">VS</div>
+
+    <div class="dish-picker">
+      <label>Dish 2</label>
+      <select id="dish2" onchange="updatePreview(2)">
+        <option value="">-- Select --</option>
+        <option value="smash-burger">Smash Burger</option>
+        <option value="chicken-burger">Chicken Burger</option>
+        <option value="pepperoni">Pepperoni</option>
+        <option value="margherita">Margherita</option>
+        <option value="carbonara">Carbonara</option>
+        <option value="arrabbiata">Arrabbiata</option>
+        <option value="caesar">Caesar Salad</option>
+        <option value="lava-cake">Lava Cake</option>
+        <option value="mango">Mango Blast</option>
+      </select>
+
+      <div class="dish-preview">
+        <img id="img2" src="images-folder/default-food.jpg" />
+        <div class="dish-preview-name" id="name2">Select a dish above</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="compare-btn-wrap">
+  <button class="compare-btn" onclick="runCompare()">
+    <i class="fa-solid fa-scale-balanced"></i> Compare Now
+  </button>
+</div>
+
+<div class="result-heading" id="resultHeading" style="display:none;">
+  <h2>Comparison <span>Result</span></h2>
+</div>
+
+<div class="winner-banner" id="winnerBanner">
+  <div class="winner-banner-inner">
+    <i class="fa-solid fa-trophy"></i>
+    <div>
+      <h3 id="winnerTitle"></h3>
+      <p id="winnerDesc"></p>
+    </div>
+  </div>
+</div>
+
+<div class="compare-table-wrap" id="compareTableWrap" style="display:none;">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Criteria</th>
+        <th id="th1">Dish 1</th>
+        <th id="th2">Dish 2</th>
+      </tr>
+    </thead>
+    <tbody id="compareBody"></tbody>
+  </table>
+</div>
+
+<section class="history-section">
+  <h2>Compare <span>History</span></h2>
+  <div class="history-list" id="historyList"></div>
+</section>
+
+<footer>
+  <p>2026 <b>Food Hub++</b>· Code. Eat. Repeat</p>
+</footer>
+
+<script src="compare.js"></script>
+</body>
+</html>

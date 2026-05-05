@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodHub++ | Feedback & Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="contact.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span>FOOD HUB<b>++</b></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="menu.html"><i class="fa-solid fa-bowl-food"></i> Menu</a></li>
+    <li><a href="compare.html"><i class="fa-solid fa-scale-balanced"></i> Compare Food</a></li>
+    <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login / Signup</a></li>
+    <li><a href="profile.html"><i class="fa-solid fa-user"></i> User Profile</a></li>
+    <li><a href="booking.html"><i class="fa-solid fa-calendar-days"></i> Table Booking</a></li>
+    <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart / Orders</a></li>
+    <li><a href="contact.html" class="active"><i class="fa-solid fa-comment-dots"></i> Feedback / Contact</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <button id="btnDark" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+    <button id="btnLight" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>Feedback & Contact</h1>
+  <p>We are always here to listen. Your feedback matters.</p>
+</header>
+
+<main>
+
+  <section class="info-section">
+    <h2>Get In <span>Touch</span></h2>
+    <div class="info-cards">
+      <div class="info-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <h4>Location</h4>
+          <p>hadayek helwan,cairo,egypt</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <h4>Phone</h4>
+          <p>+20 1100265084</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+          <h4>Email</h4>
+          <p>hello@foodhubplus.com</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Daily: 10am - 11pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Send Your <span>Feedback</span></h2>
+    <div class="contact-form">
+
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="fname" placeholder="e.g. Zeyad Mohamed"/>
+        <span class="field-error" id="err-fname"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="text" id="femail" placeholder="e.g. zeyad@email.com"/>
+        <span class="field-error" id="err-femail"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Subject *</label>
+        <select id="fsubject">
+          <option value="">-- Select a subject --</option>
+          <option value="General Feedback">General Feedback</option>
+          <option value="Order Issue">Order Issue</option>
+          <option value="Food Quality">Food Quality</option>
+          <option value="Customer Service">Customer Service</option>
+          <option value="Other">Other</option>
+        </select>
+        <span class="field-error" id="err-fsubject"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea id="fmessage" placeholder="Write your feedback here..."></textarea>
+        <span class="field-error" id="err-fmessage"></span>
+      </div>
+
+      <div class="rating-wrap">
+        <label>Rate Your Experience *</label>
+        <div class="stars" id="starsRow">
+          <span onclick="rate(1)">★</span>
+          <span onclick="rate(2)">★</span>
+          <span onclick="rate(3)">★</span>
+          <span onclick="rate(4)">★</span>
+          <span onclick="rate(5)">★</span>
+        </div>
+        <p class="rating-text" id="ratingText">No rating selected</p>
+        <span class="field-error" id="err-rating"></span>
+      </div>
+
+      <button class="submit-btn" onclick="submitFeedback()">
+        <i class="fa-solid fa-paper-plane"></i> Send Feedback
+      </button>
+      <p class="form-success" id="formSuccess">
+        <i class="fa-solid fa-circle-check"></i> Feedback sent! Thank you.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="feedback-table-section">
+    <h2>Recent <span>Feedback</span></h2>
+    <table class="feedback-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Subject</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody id="feedbackTableBody">
+        <tr><td>Sara Ahmed</td><td>Food Quality</td><td>★★★★★</td></tr>
+        <tr><td>Mohamed Ali</td><td>Order Issue</td><td>★★★☆☆</td></tr>
+        <tr><td>Nour Hassan</td><td>General Feedback</td><td>★★★★☆</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>2026 <b>Food Hub++</b> - Code. Eat. Repeat.</p>
+</footer>
+
+<script src="contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodHub++ | Table Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="menu.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span>FOOD HUB<b>++</b></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="menu.html"><i class="fa-solid fa-bowl-food"></i> Menu</a></li>
+    <li><a href="compare.html"><i class="fa-solid fa-scale-balanced"></i> Compare Food</a></li>
+    <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login / Signup</a></li>
+    <li><a href="profile.html"><i class="fa-solid fa-user"></i> User Profile</a></li>
+    <li><a href="booking.html" class="active"><i class="fa-solid fa-calendar-days"></i> Table Booking</a></li>
+    <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart / Orders</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-comment-dots"></i> Feedback / Contact</a></li>
+  </ul>
+  <div class="theme-toggle">
+    <button id="btnDark" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+    <button id="btnLight" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>Reserve A Table</h1>
+  <p>Skip the wait · Premium seating · Perfect for any occasion</p>
+</header>
+
+<main class="form-section">
+  <div class="order-form" id="bookingForm">
+    
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" id="bname" placeholder="e.g. Zeyad Mohamed"/>
+      <span class="field-error" id="err-bname"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="text" id="bphone" placeholder="e.g. 01100265084"/>
+      <span class="field-error" id="err-bphone"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Date *</label>
+      <input type="date" id="bdate"/>
+      <span class="field-error" id="err-bdate"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Time *</label>
+      <select id="btime">
+        <option value="">-- Select Time --</option>
+        <option value="12:00 PM">12:00 PM</option>
+        <option value="02:00 PM">02:00 PM</option>
+        <option value="04:00 PM">04:00 PM</option>
+        <option value="06:00 PM">06:00 PM</option>
+        <option value="08:00 PM">08:00 PM</option>
+        <option value="10:00 PM">10:00 PM</option>
+      </select>
+      <span class="field-error" id="err-btime"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Number of Guests *</label>
+      <input type="number" id="bguests" min="1" max="20" placeholder="Max 20"/>
+      <span class="field-error" id="err-bguests"></span>
+    </div>
+
+    <div class="form-group">
+      <label>Preferred Zone</label>
+      <select id="bzone">
+        <option value="Standard">Standard Area</option>
+        <option value="Window">Window Side</option>
+        <option value="Outdoor">Outdoor / Terrace</option>
+        <option value="VIP">VIP Lounge</option>
+      </select>
+    </div>
+
+    <div class="form-group full">
+      <label>Special Requests</label>
+      <textarea id="bnotes" placeholder="Birthday setup, high chair for kids, quiet corner..."></textarea>
+    </div>
+
+    <button class="form-submit" onclick="submitBooking()">Confirm Reservation</button>
+    <p class="form-success" id="bookingSuccess">Reservation confirmed! See you soon.</p>
+
+  </div>
+</main>
+
+<footer>
+  <p>2026 <b>Food Hub++</b> - Code. Eat. Repeat.</p>
+</footer>
+
+<script src="booking.js"></script>
+</body>
+</html>

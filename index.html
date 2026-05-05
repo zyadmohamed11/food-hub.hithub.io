@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub++ | Home</title>
+    <link rel="stylesheet" href="website.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<header class="page-header">
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span>FOOD HUB<b>++</b></span>
+    </a>
+    <ul class="nav-links">
+    <li><a href="index.html"class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="menu.html" ><i class="fa-solid fa-bowl-food"></i> Menu</a></li>
+    <li><a href="compare.html"><i class="fa-solid fa-scale-balanced"></i> Compare Food</a></li>
+    <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login / Signup</a></li>
+    <li><a href="profile.html"><i class="fa-solid fa-user"></i> User Profile</a></li>
+    <li><a href="booking.html"><i class="fa-solid fa-calendar-days"></i> Table Booking</a></li>
+    <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart / Orders</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-comment-dots"></i> Feedback / Contact</a></li>
+    </ul>
+        <div class="theme-toggle">
+            <button id="btnDark" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+            <button id="btnLight" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+        </div>
+    </nav>
+
+</nav>
+    <section class="hero">
+        <div class="container">
+        <div class="overlay"></div>
+        <div class="hero-content">
+        <p class="estab">Established 2026</p>
+        <h1>Code. Eat. <span>Repeat.</span></h1>
+        <P class="speech">A fresh fusion of charred flavors, juicy cuts, and handcrafted spices</P>
+        <p class="speech">“Experience the flavors you’ve been craving, all in one place.”</p>
+        <div class="button">
+        <button onclick="goToMenu()" class="explore-button">EXPLORE MENU →</button>
+        <button onclick="goToTable()" class="book-table">BOOK A TABLE</button>
+        </div>
+        </div>
+    </div>
+    </section>
+
+</header>
+<footer class="footer">
+            <section class="features-section" id="features">
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h3>Live Grill</h3>
+          <p>Watch your meal cooked fresh in our open kitchen with master chefs.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Fast Delivery</h3>
+          <p>Hot food delivered to your table or door in under 20 minutes.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Fresh Ingredients</h3>
+          <p>Farm-sourced produce and premium cuts — never frozen, always fresh.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>Award Winning</h3>
+          <p>Recognized as Cairo's top fusion restaurant two years running.</p>
+        </div>
+      </div>
+    </section>
+    <div class="footer-container">
+        <div class="footer-logo">
+            <h2>FOOD HUB++</h2>
+            <p>Code. Eat. Repeat.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="booking.html">Booking</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>email:hello@foodhubplus.com</p>
+            <p>Phone: +20 1100265084</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+    <p>2026 <b>Food Hub++</b> - Code. Eat. Repeat.</p>
+    </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
